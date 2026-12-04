@@ -1,0 +1,241 @@
+/* Sound Swap — the look.
+   One clear job: a warm "word workshop" — cream paper, deep teal,
+   amber for the swapped words. Big serif phrase, plain sans UI.
+   Everything is sized to read in a 1280x800 screenshot. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #fdf6e9;
+  color: #22302e;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 880px;
+  padding: 18px 24px 8px;
+  flex: 1;
+}
+
+footer {
+  padding: 10px 16px 18px;
+  font-size: 13px;
+  color: #7a6a55;
+  text-align: center;
+}
+
+/* ---------- shared ---------- */
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  cursor: pointer;
+  background: #0f766e;
+  color: #fff;
+  box-shadow: 0 3px 0 #0b5a54;
+}
+.btn:hover:not(:disabled) { background: #149184; }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0b5a54; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.big { font-size: 20px; padding: 14px 34px; background: #d97706; box-shadow: 0 3px 0 #92400e; }
+.btn.big:hover:not(:disabled) { background: #ea8a12; }
+.btn.ghost { background: #fff; color: #0f766e; border: 2px solid #0f766e; box-shadow: none; }
+.btn.small { padding: 8px 16px; margin-left: 12px; }
+
+.fine { font-size: 13px; color: #7a6a55; text-align: center; }
+
+/* ---------- how-to ---------- */
+
+.title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  letter-spacing: 4px;
+  text-align: center;
+  color: #0f766e;
+  margin: 10px 0 4px;
+}
+.title.small { font-size: 34px; margin-bottom: 0; }
+
+.tagline {
+  text-align: center;
+  font-size: 21px;
+  line-height: 1.4;
+  margin: 4px 0 18px;
+}
+
+.example {
+  background: #fff;
+  border: 2px solid #e7d9b8;
+  border-radius: 16px;
+  padding: 18px 22px;
+  text-align: center;
+  margin: 0 auto 18px;
+  max-width: 640px;
+}
+.example-mixed {
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+.ex-swap {
+  color: #b45309;
+  background: #fef3c7;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+.example-arrow { color: #d97706; font-weight: 700; margin: 8px 0; font-size: 17px; }
+.example-answer { font-family: Georgia, serif; font-size: 30px; color: #15803d; }
+.example-clue { margin-top: 8px; font-size: 16px; color: #57534e; }
+
+.rules {
+  max-width: 640px;
+  margin: 0 auto 20px;
+  font-size: 16px;
+  line-height: 1.55;
+  padding-left: 22px;
+}
+.rules li { margin-bottom: 6px; }
+
+.howto .btn.big { display: block; margin: 0 auto; }
+
+/* ---------- play ---------- */
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: #0f766e;
+  color: #e6fffa;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 17px;
+}
+.hud b { color: #fde68a; }
+.hud .lives { color: #fda4af; letter-spacing: 2px; }
+
+.timer {
+  position: relative;
+  height: 22px;
+  background: #e7d9b8;
+  border-radius: 11px;
+  margin: 12px 0 4px;
+  overflow: hidden;
+}
+.timer-fill { height: 100%; background: #22c55e; border-radius: 11px; transition: width 0.1s linear; }
+.timer-fill.low { background: #ef4444; }
+.timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #22302e;
+}
+
+.tier { text-align: center; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #b45309; margin: 10px 0 2px; }
+.mixed-label { text-align: center; font-size: 17px; color: #57534e; margin-bottom: 10px; }
+
+.phrase {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  background: #fff;
+  border: 2px solid #e7d9b8;
+  border-radius: 16px;
+  padding: 22px 18px 16px;
+  min-height: 150px;
+}
+.word { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.word-text { font-family: Georgia, serif; font-size: 34px; line-height: 1.1; }
+.word-gap { width: 10px; }
+.swap-word .word-text { color: #b45309; background: #fef3c7; border-radius: 8px; padding: 0 8px; }
+.solved-word .word-text { color: #15803d; background: #dcfce7; border-radius: 8px; padding: 0 8px; }
+
+.letter-box {
+  width: 56px;
+  height: 56px;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  border: 3px solid #d97706;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #92400e;
+  outline: none;
+}
+.letter-box:focus { border-color: #0f766e; background: #fff; box-shadow: 0 0 0 3px #99f6e4; }
+.letter-box.hinted { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+.letter-spacer { width: 56px; height: 56px; }
+
+.clue { text-align: center; font-size: 19px; margin: 14px 0 6px; }
+
+.actions { display: flex; justify-content: center; gap: 16px; margin: 12px 0 4px; }
+
+.feedback {
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 18px;
+  text-align: center;
+  margin: 12px 0;
+}
+.feedback.good { background: #dcfce7; color: #14532d; }
+.feedback.bad { background: #fee2e2; color: #7f1d1d; }
+.feedback.timeout { background: #fef3c7; color: #78350f; }
+
+.alpha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 14px 0 4px;
+}
+.alpha-key {
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #d6c9a8;
+  background: #fff;
+  cursor: pointer;
+}
+.alpha-key:hover { background: #fef3c7; }
+.alpha-key.wide { width: 64px; }
+
+/* ---------- end ---------- */
+
+.end { text-align: center; }
+.headline { font-family: Georgia, serif; font-size: 34px; color: #0f766e; margin: 6px 0; }
+.final-score { font-family: Georgia, serif; font-size: 84px; font-weight: 700; color: #b45309; line-height: 1; margin: 8px 0; }
+.rank { font-size: 22px; margin-bottom: 18px; }
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 22px;
+  flex-wrap: wrap;
+}
+.stat {
+  background: #fff;
+  border: 2px solid #e7d9b8;
+  border-radius: 12px;
+  padding: 12px 18px;
+  min-width: 120px;
+}
+.stat b { display: block; font-size: 28px; color: #0f766e; }
+.stat span { font-size: 13px; color: #7a6a55; }
+.end .btn.big { display: block; margin: 0 auto; }
